@@ -68,7 +68,7 @@ athlete-tracker/
 
 ### 1. Clone the repository
 ```bash
-git clone https://github.com/YOUR_USERNAME/athlete-performance-tracker.git
+git clone https://github.com/daniyalnaseer28/Athlete-Performance-Tracker.git
 cd athlete-performance-tracker
 ```
 
