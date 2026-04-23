@@ -1,0 +1,380 @@
+{
+  "info": {
+    "name": "Athlete Performance Tracker API",
+    "description": "Complete API collection for Athlete Performance Tracker - FA23-BSE-117 & FA23-BSE-139",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5000" },
+    { "key": "athlete_token", "value": "" },
+    { "key": "coach_token", "value": "" },
+    { "key": "athlete_id", "value": "" },
+    { "key": "coach_id", "value": "" },
+    { "key": "workout_id", "value": "" },
+    { "key": "goal_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "🔐 Auth",
+      "item": [
+        {
+          "name": "1. Register Athlete",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api", "auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Daniyal Naseer\",\n  \"email\": \"daniyal@example.com\",\n  \"password\": \"Password123\",\n  \"role\": \"athlete\"\n}"
+            }
+          }
+        },
+        {
+          "name": "2. Register Coach",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api", "auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Saif Ur Rehman\",\n  \"email\": \"saif@example.com\",\n  \"password\": \"Password123\",\n  \"role\": \"coach\"\n}"
+            }
+          }
+        },
+        {
+          "name": "3. Register - Duplicate Email (409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api", "auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Daniyal Naseer\",\n  \"email\": \"daniyal@example.com\",\n  \"password\": \"Password123\",\n  \"role\": \"athlete\"\n}"
+            }
+          }
+        },
+        {
+          "name": "4. Register - Weak Password (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/auth/register", "host": ["{{base_url}}"], "path": ["api", "auth", "register"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"password\": \"123\",\n  \"role\": \"athlete\"\n}"
+            }
+          }
+        },
+        {
+          "name": "5. Login Athlete",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"daniyal@example.com\",\n  \"password\": \"Password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "6. Login Coach",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"saif@example.com\",\n  \"password\": \"Password123\"\n}"
+            }
+          }
+        },
+        {
+          "name": "7. Login - Wrong Password (401)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": { "raw": "{{base_url}}/api/auth/login", "host": ["{{base_url}}"], "path": ["api", "auth", "login"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"daniyal@example.com\",\n  \"password\": \"wrongpassword\"\n}"
+            }
+          }
+        },
+        {
+          "name": "8. Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{athlete_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/auth/logout", "host": ["{{base_url}}"], "path": ["api", "auth", "logout"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "👤 Users",
+      "item": [
+        {
+          "name": "9. Get User Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{athlete_token}}" }],
+            "url": { "raw": "{{base_url}}/api/users/{{athlete_id}}", "host": ["{{base_url}}"], "path": ["api", "users", "{{athlete_id}}"] }
+          }
+        },
+        {
+          "name": "10. Update User Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{athlete_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/users/{{athlete_id}}", "host": ["{{base_url}}"], "path": ["api", "users", "{{athlete_id}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"I am a professional athlete training for marathon\",\n  \"name\": \"Daniyal Naseer Updated\"\n}"
+            }
+          }
+        },
+        {
+          "name": "11. Get User - No Token (401)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/users/1", "host": ["{{base_url}}"], "path": ["api", "users", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏋️ Workouts",
+      "item": [
+        {
+          "name": "12. Create Workout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{athlete_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/workouts", "host": ["{{base_url}}"], "path": ["api", "workouts"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Morning Strength Training\",\n  \"date\": \"2026-04-23\",\n  \"durationMinutes\": 60,\n  \"notes\": \"Focus on upper body\"\n}"
+            }
+          }
+        },
+        {
+          "name": "13. Get All Workouts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{athlete_token}}" }],
+            "url": { "raw": "{{base_url}}/api/workouts?page=1&limit=10", "host": ["{{base_url}}"], "path": ["api", "workouts"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] }
+          }
+        },
+        {
+          "name": "14. Get Workout By ID",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{athlete_token}}" }],
+            "url": { "raw": "{{base_url}}/api/workouts/{{workout_id}}", "host": ["{{base_url}}"], "path": ["api", "workouts", "{{workout_id}}"] }
+          }
+        },
+        {
+          "name": "15. Update Workout",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{athlete_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/workouts/{{workout_id}}", "host": ["{{base_url}}"], "path": ["api", "workouts", "{{workout_id}}"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Evening Strength Training Updated\",\n  \"durationMinutes\": 75,\n  \"notes\": \"Added leg exercises\"\n}"
+            }
+          }
+        },
+        {
+          "name": "16. Log Exercise in Workout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{athlete_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/workouts/{{workout_id}}/exercises", "host": ["{{base_url}}"], "path": ["api", "workouts", "{{workout_id}}", "exercises"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"exerciseId\": 1,\n  \"sets\": 4,\n  \"reps\": 10,\n  \"weightKg\": 80\n}"
+            }
+          }
+        },
+        {
+          "name": "17. Delete Workout",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{athlete_token}}" }],
+            "url": { "raw": "{{base_url}}/api/workouts/{{workout_id}}", "host": ["{{base_url}}"], "path": ["api", "workouts", "{{workout_id}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "💪 Exercises",
+      "item": [
+        {
+          "name": "18. Get All Exercises",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/exercises", "host": ["{{base_url}}"], "path": ["api", "exercises"] }
+          }
+        },
+        {
+          "name": "19. Get Exercises by Category (strength)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/exercises?category=strength", "host": ["{{base_url}}"], "path": ["api", "exercises"], "query": [{ "key": "category", "value": "strength" }] }
+          }
+        },
+        {
+          "name": "20. Get Exercises - Invalid Category (400)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{base_url}}/api/exercises?category=invalid", "host": ["{{base_url}}"], "path": ["api", "exercises"], "query": [{ "key": "category", "value": "invalid" }] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "📊 Stats",
+      "item": [
+        {
+          "name": "21. Get Athlete Summary",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{athlete_token}}" }],
+            "url": { "raw": "{{base_url}}/api/stats/{{athlete_id}}/summary", "host": ["{{base_url}}"], "path": ["api", "stats", "{{athlete_id}}", "summary"] }
+          }
+        },
+        {
+          "name": "22. Get Exercise Progress",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{athlete_token}}" }],
+            "url": { "raw": "{{base_url}}/api/stats/{{athlete_id}}/progress/1", "host": ["{{base_url}}"], "path": ["api", "stats", "{{athlete_id}}", "progress", "1"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🎯 Goals",
+      "item": [
+        {
+          "name": "23. Create Goal",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{athlete_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/goals", "host": ["{{base_url}}"], "path": ["api", "goals"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"exerciseId\": 1,\n  \"description\": \"Bench press 100kg by end of semester\",\n  \"targetValue\": 100,\n  \"unit\": \"kg\",\n  \"deadline\": \"2026-12-31\"\n}"
+            }
+          }
+        },
+        {
+          "name": "24. Get All Goals",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{athlete_token}}" }],
+            "url": { "raw": "{{base_url}}/api/goals", "host": ["{{base_url}}"], "path": ["api", "goals"] }
+          }
+        },
+        {
+          "name": "25. Mark Goal as Achieved",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{athlete_token}}" }],
+            "url": { "raw": "{{base_url}}/api/goals/{{goal_id}}/achieve", "host": ["{{base_url}}"], "path": ["api", "goals", "{{goal_id}}", "achieve"] }
+          }
+        },
+        {
+          "name": "26. Create Goal - Past Deadline (422)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{athlete_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/goals", "host": ["{{base_url}}"], "path": ["api", "goals"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Old goal\",\n  \"targetValue\": 50,\n  \"unit\": \"kg\",\n  \"deadline\": \"2020-01-01\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏅 Coach",
+      "item": [
+        {
+          "name": "27. Assign Athlete to Coach",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{coach_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/coach/assign", "host": ["{{base_url}}"], "path": ["api", "coach", "assign"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"athleteId\": {{athlete_id}}\n}"
+            }
+          }
+        },
+        {
+          "name": "28. Get Assigned Athletes",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{coach_token}}" }],
+            "url": { "raw": "{{base_url}}/api/coach/athletes", "host": ["{{base_url}}"], "path": ["api", "coach", "athletes"] }
+          }
+        },
+        {
+          "name": "29. Assign - Athlete using Coach route (403)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{athlete_token}}" }
+            ],
+            "url": { "raw": "{{base_url}}/api/coach/assign", "host": ["{{base_url}}"], "path": ["api", "coach", "assign"] },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"athleteId\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "30. Unassign Athlete",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{coach_token}}" }],
+            "url": { "raw": "{{base_url}}/api/coach/athletes/{{athlete_id}}", "host": ["{{base_url}}"], "path": ["api", "coach", "athletes", "{{athlete_id}}"] }
+          }
+        }
+      ]
+    }
+  ]
+}
